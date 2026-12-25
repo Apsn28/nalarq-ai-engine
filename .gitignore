@@ -1,0 +1,29 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.sqlite3*
+*.pyc
+/demo-credentials.txt
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+
+# Local datasets and model artifacts
+/data/
+/artifacts/
+
+# macOS
+.DS_Store
+
+# Logs and test coverage
+*.log
+.coverage
+htmlcov/
+
+# Credentials and secrets
+.env.*
+!.env.example
+credentials/
+secrets/

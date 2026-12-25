@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: nalarq
+      POSTGRES_USER: nalarq
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Isi POSTGRES_PASSWORD di .env}
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U nalarq -d nalarq"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  web:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NALARQ_DATABASE_URL: postgresql+psycopg://nalarq:${POSTGRES_PASSWORD}@db:5432/nalarq
+      NALARQ_SECURE_COOKIE: ${NALARQ_SECURE_COOKIE:-0}
+      NALARQ_ORIGINS: ${NALARQ_ORIGINS:-http://127.0.0.1:8000,http://localhost:8000}
+    ports: ["127.0.0.1:${NALARQ_PORT:-8000}:8000"]
+volumes:
+  db:

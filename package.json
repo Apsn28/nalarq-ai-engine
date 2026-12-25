@@ -1,0 +1,9 @@
+{
+  "name": "nalarq",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "bash scripts/start-local.sh",
+    "build": "npm --prefix frontend run build"
+  }
+}
