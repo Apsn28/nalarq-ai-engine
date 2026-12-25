@@ -1,29 +1,69 @@
-.env
-.venv/
+# Python
 __pycache__/
+*.py[codz]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+build/
+dist/
+.eggs/
+wheels/
 .pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+.hypothesis/
+.ruff_cache/
+.mypy_cache/
+.pyre/
+.pytype/
+cython_debug/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.env
+.envrc
+.env.*
+!.env.example
+
+# Local databases and credentials
 *.sqlite3*
-*.pyc
 /demo-credentials.txt
-frontend/node_modules/
-frontend/dist/
-frontend/test-results/
-frontend/playwright-report/
+credentials/
+secrets/
 
 # Local datasets and model artifacts
 /data/
 /artifacts/
 
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+
+# Logs and temporary files
+*.log
+.cache/
+tempCodeRunnerFile.py
+
 # macOS
 .DS_Store
 
-# Logs and test coverage
-*.log
-.coverage
-htmlcov/
+# IDE
+.idea/
+.vscode/
 
-# Credentials and secrets
-.env.*
-!.env.example
-credentials/
-secrets/
+# Jupyter
+.ipynb_checkpoints/
+
+# Other local configuration
+.streamlit/secrets.toml
+.pypirc
